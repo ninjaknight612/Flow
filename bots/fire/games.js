@@ -1,19 +1,19 @@
 // Entries use name, description, tags, and url; optional `background` URLs appear on cards and featured picks.
 const games = [
-    { name: 'Blockwelt - Voxel Edition', description: 'Russian Minecraft. - But with more Voxels', tags: ['sim', 'sandbox'], url: 'g/Blockwelt - Voxel Edition/index.html', background: 'g/Blockwelt - Voxel Edition/background.png' },
-    { name: 'Blockwelt', description: 'Russian Minecraft.', tags: ['sim', 'sandbox'], url: 'g/Blockwelt/index.html', background: 'g/Blockwelt/background.png' },
-    { name: 'Chogan', description: 'Tons of small games you can finish.', tags: ['logic', 'knowledge'], url: 'https://choganhq.github.io/chogan/', background: 'g/Chogan/background.png' },
-    { name: 'Buckshot Roulette', description: 'Play Russian Roulette with a Shotgun.', tags: ['horror', 'action'], url: 'g/Buckshot Roulette/index.html', background: 'g/Buckshot Roulette/background.png' },
-    { name: '10 Minutes Till Dawn', description: '?.', tags: ['?', '?'], url: 'g/10 Minutes Till Dawn/index.html', background: 'g/10 Minutes Till Dawn/background.png' },
-    { name: '1v1.LoL', description: '?.', tags: ['shooter', 'action'], url: 'g/1v1.lol/index.html', background: 'g/1v1.lol/background.png' },
-    { name: '20 Minutes Till Dawn', description: '?.', tags: ['?', '?'], url: 'g/20 Minutes Till Dawn/index.html', background: 'g/20 Minutes Till Dawn/background.png' },
-    { name: 'A Bite at Freddys', description: '?.', tags: ['?', '?'], url: 'g/A Bite at Freddys/index.html', background: 'g/A Bite at Freddys/background.png' },
-    { name: 'A Dance of Fire and Ice', description: '?.', tags: ['?', '?'], url: 'g/A Dance of Fire and Ice/index.html', background: 'g/A Dance of Fire and Ice/background.png' },
-    { name: 'A Difficult Game About Climbing', description: '?.', tags: ['?', '?'], url: 'g/A Difficult Game About Climbing/index.html', background: 'g/A Difficult Game About Climbing/background.png' },
-    { name: 'Amanda the Adventurer', description: '?.', tags: ['?', '?'], url: 'g/Amanda the Adventurer/index.html', background: 'g/Amanda the Adventurer/background.png' },
-    { name: 'Andys Apple Farm', description: '?.', tags: ['?', '?'], url: 'g/Andys Apple Farm/index.html', background: 'g/Andys Apple Farm/background.png' },
-    { name: 'AquaPark.io', description: '?.', tags: ['?', '?'], url: 'g/Aquapark.io/index.html', background: 'g/Aquapark.io/background.png' },
-    { name: 'Attack Hole', description: '?.', tags: ['?', '?'], url: 'g/Attack Hole/index.html', background: 'g/Attack Hole/background.png' },
-
+    { name: 'Blockwelt - Voxel Edition', description: 'Mine, craft, and reshape an endless blocky sandbox. Like Minecraft, but with even more voxels.', tags: ['Sandbox', 'Voxel', 'Survival', 'Building'], url: 'g/Blockwelt - Voxel Edition/index.html', background: 'g/Blockwelt - Voxel Edition/background.png' },
+    { name: 'Blockwelt', description: 'Gather resources, build shelters, and survive in a classic blocky open world.', tags: ['Sandbox', 'Survival', 'Crafting', 'Open World'], url: 'g/Blockwelt/index.html', background: 'g/Blockwelt/background.png' },
+    { name: 'Chogan', description: 'Rapid-fire logic puzzles and trivia minigames you can actually finish.', tags: ['Logic', 'Puzzle', 'Trivia', 'Short'], url: 'https://choganhq.github.io/chogan/', background: 'g/Chogan/background.png' },
+    { name: 'Buckshot Roulette', description: 'Play Russian roulette with a 12-gauge shotgun in a gritty underground nightclub.', tags: ['Horror', 'Psychological Horror', 'Tabletop', 'Atmospheric'], url: 'g/Buckshot Roulette/index.html', background: 'g/Buckshot Roulette/background.png' },
+    { name: '10 Minutes Till Dawn', description: 'Mow down endless hordes of Lovecraftian monsters and survive the night.', tags: ['Roguelike', 'Bullet Hell', 'Top-Down', 'Survival'], url: 'g/10 Minutes Till Dawn/index.html', background: 'g/10 Minutes Till Dawn/background.png' },
+    { name: '1v1.LoL', description: 'Build cover fast and outgun your opponent in tactical 1v1 arena shootouts.', tags: ['Shooter', 'Third-Person', 'Building', 'Multiplayer'], url: 'g/1v1.lol/index.html', background: 'g/1v1.lol/background.png' },
+    { name: '20 Minutes Till Dawn', description: 'Unlock wild weapon synergies and survive a 20-minute night of relentless creatures.', tags: ['Roguelike', 'Bullet Hell', 'Action', 'Survival'], url: 'g/20 Minutes Till Dawn/index.html', background: 'g/20 Minutes Till Dawn/background.png' },
+    { name: 'A Bite at Freddys', description: 'Flip burgers and serve hungry animatronics before your late-night shift turns deadly.', tags: ['Horror', 'Simulation', 'Time Management', 'Fan Game'], url: 'g/A Bite at Freddys/index.html', background: 'g/A Bite at Freddys/background.png' },
+    { name: 'A Dance of Fire and Ice', description: 'Keep two orbiting planets in perfect sync along a winding musical path.', tags: ['Rhythm', 'Difficult', 'Music', 'Minimalist'], url: 'g/A Dance of Fire and Ice/index.html', background: 'g/A Dance of Fire and Ice/background.png' },
+    { name: 'A Difficult Game About Climbing', description: 'Drag your mouse to grab slippery ledges and climb an unforgiving mountain.', tags: ['Difficult', 'Physics', 'Precision Platformer', 'Singleplayer'], url: 'g/A Difficult Game About Climbing/index.html', background: 'g/A Difficult Game About Climbing/background.png' },
+    { name: 'Amanda the Adventurer', description: 'Watch dusty VHS tapes of a forgotten kids’ show and uncover what’s hiding inside.', tags: ['Psychological Horror', 'Found Footage', 'Puzzle', 'Mystery'], url: 'g/Amanda the Adventurer/index.html', background: 'g/Amanda the Adventurer/background.png' },
+    { name: 'Andys Apple Farm', description: 'Playtest an innocent 1980s educational game hiding a dark family secret.', tags: ['Psychological Horror', 'Retro', 'Point & Click', 'Story Rich'], url: 'g/Andys Apple Farm/index.html', background: 'g/Andys Apple Farm/background.png' },
+    { name: 'AquaPark.io', description: 'Race down a giant water slide, knock rivals off the track, and dive for first place.', tags: ['Arcade', 'Racing', 'Casual', 'Funny'], url: 'g/Aquapark.io/index.html', background: 'g/Aquapark.io/background.png' },
+    { name: 'Attack Hole', description: 'Swallow waves of weapons into a growing black hole before facing the boss.', tags: ['Arcade', 'Casual', 'Action', 'Fast-Paced'], url: 'g/Attack Hole/index.html', background: 'g/Attack Hole/background.png' },
+    { name: 'gn-math', description: 'A bunch of games and fun website in general.', tags: ['Arcade', 'Hub'], url: 'g/gn-math/index.html', background: 'g/gn-math/background.png' }
 ];
 module.exports = games;
