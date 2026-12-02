@@ -14,6 +14,6 @@ const games = [
     { name: 'Andys Apple Farm', description: 'Playtest an innocent 1980s educational game hiding a dark family secret.', tags: ['Psychological Horror', 'Retro', 'Point & Click', 'Story Rich'], url: 'g/Andys Apple Farm/index.html', background: 'g/Andys Apple Farm/background.png' },
     { name: 'AquaPark.io', description: 'Race down a giant water slide, knock rivals off the track, and dive for first place.', tags: ['Arcade', 'Racing', 'Casual', 'Funny'], url: 'g/Aquapark.io/index.html', background: 'g/Aquapark.io/background.png' },
     { name: 'Attack Hole', description: 'Swallow waves of weapons into a growing black hole before facing the boss.', tags: ['Arcade', 'Casual', 'Action', 'Fast-Paced'], url: 'g/Attack Hole/index.html', background: 'g/Attack Hole/background.png' },
-    { name: 'gn-math', description: 'A bunch of games and fun website in general.', tags: ['Arcade', 'Hub'], url: 'g/gn-math/index.html', background: 'g/gn-math/background.png' }
+    { name: 'Krillion', description: 'Trivia game where you try to give the rarest valid answer.', tags: ['Arcade', 'Guessing'], url: 'g/Krillion/index.html', background: 'g/Krillion/background.png' }
 ];
 module.exports = games;
