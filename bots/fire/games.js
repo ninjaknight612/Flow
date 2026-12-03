@@ -15,7 +15,7 @@ const games = [
     { name: 'AquaPark.io', description: 'Race down a giant water slide, knock rivals off the track, and dive for first place.', tags: ['Arcade', 'Racing', 'Casual', 'Funny'], url: 'g/Aquapark.io/index.html', background: 'g/Aquapark.io/background.png' },
     { name: 'Attack Hole', description: 'Swallow waves of weapons into a growing black hole before facing the boss.', tags: ['Arcade', 'Casual', 'Action', 'Fast-Paced'], url: 'g/Attack Hole/index.html', background: 'g/Attack Hole/background.png' },
     { name: 'Krillion', description: 'Think outside the box in this reverse-trivia game where the most obscure valid answer wins.', tags: ['Trivia', 'Word', 'Puzzle', 'Arcade', 'Guessing', 'Casual'], url: 'g/Krillion/index.html', background: 'g/Krillion/background.png' },
-    { name: 'HTML-5 Games', description: '352 HTML-5 Games.', tags: ['Arcade', 'Casual'], url: 'g/HTML-5/index.html', background: 'g/HTML-5/background.png' }
+    { name: 'HTML-5 Games', description: '352 HTML-5 Games.', tags: ['Arcade', 'Casual'], url: 'g/HTML-5/index.html', background: 'g/HTML-5/background.png' },
 
 ];
 module.exports = games;
