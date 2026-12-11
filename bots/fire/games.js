@@ -17,5 +17,6 @@ const games = [
     { name: 'Krillion', description: 'Think outside the box in this reverse-trivia Activitiy where the most obscure valid answer wins.', tags: ['Trivia', 'Word', 'Puzzle', 'Arcade', 'Guessing', 'Casual'], url: 'g/Krillion/index.html', background: 'g/Krillion/background.png' },
     { name: 'HTML-5 Activities', description: '352 HTML-5 Activities.', tags: ['Arcade', 'Casual'], url: 'g/HTML-5/index.html', background: 'g/HTML-5/background.png' },
     { name: 'Celestrium Online', description: 'Celestrium Online - Unblocked Activities Portal.', tags: ['Arcade', 'Casual'], url: 'g/Celestrium/index.html', background: 'g/Celestrium/background.png' },
+    { name: 'World Box', description: 'World Evolution Simulator.', tags: ['Arcade', 'Casual', 'Simulation'], url: 'g/WorldBox/index.html', background: 'g/WorldBox/background.png' },
 ];
 module.exports = games;
