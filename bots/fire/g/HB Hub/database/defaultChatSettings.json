@@ -1,0 +1,11 @@
+{
+    "chatNicknames": {
+        "userId": null,
+        "userId2": null
+    },
+    "chatBackgroundGradientColor": {
+        "color1": "default",
+        "color2": "default",
+        "gradientAngle": 90
+    }
+}
