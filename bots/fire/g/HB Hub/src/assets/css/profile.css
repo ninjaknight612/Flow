@@ -1,0 +1,661 @@
+/* Profile page (otherPages/profile.php): one card, with the banner along the top and the profile picture over its
+   bottom edge. The banner is 3:1, the same as its preview in settings (settings.css). */
+.profile {
+  --profile-online: #2fa36b;
+  --profile-offline: #8a93a3;
+  --profile-danger: #e05252; /* the same red as settings.css */
+  --profile-avatar: 128px;
+  --profile-pad: 32px;
+  max-width: 680px;
+  margin: 48px auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* "← Back to Chess leaderboard" over the card, when it was opened from one (like .casino-back in casino.css) */
+.profile-back {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0.75;
+}
+
+.profile-back:hover,
+.profile-back:focus-visible {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.profile-card {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--secondary);
+}
+
+/* Without a picture or colors of their own (or without JS), the site's own orange into purple */
+.profile-banner {
+  position: relative;
+  aspect-ratio: 3 / 1;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, var(--background)), #6a4bd6);
+}
+
+/* An <img>, or the <canvas> jxlImages.js draws it into */
+.profile-banner-picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The profile picture and banner picture are links that show them big (the picture viewer further down) */
+.profile-view-link {
+  display: block;
+  cursor: zoom-in;
+}
+
+.profile-view-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.profile-banner-link {
+  position: absolute;
+  inset: 0;
+}
+
+.profile-banner-link:hover .profile-banner-picture,
+.profile-avatar-link:hover .profile-avatar {
+  filter: brightness(1.08);
+}
+
+.profile-avatar-link {
+  border-radius: 50%;
+}
+
+.profile-avatar-link:focus-visible {
+  outline-offset: 2px;
+}
+
+.profile-body {
+  padding: 0 var(--profile-pad) var(--profile-pad);
+}
+
+/* The picture half over the banner, the status next to it and the buttons on the right under it */
+.profile-top {
+  display: flex;
+  flex-wrap: wrap; /* the buttons go under the picture when there isn't room next to it */
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: calc(var(--profile-avatar) / -2);
+  margin-bottom: 14px;
+}
+
+.profile-avatar-wrap {
+  position: relative;
+  flex: none;
+}
+
+.profile-avatar {
+  display: block;
+  width: var(--profile-avatar);
+  height: var(--profile-avatar);
+  box-sizing: border-box;
+  border: 6px solid var(--secondary);
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--background);
+}
+
+/* No profile picture: the first letter of the name */
+.profile-avatar-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  font-size: 52px;
+  font-weight: 700;
+}
+
+.profile-status-dot {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 26px;
+  height: 26px;
+  box-sizing: border-box;
+  border: 5px solid var(--secondary);
+  border-radius: 50%;
+  background: var(--profile-offline);
+  z-index: 1; /* its tooltip goes over the status */
+}
+
+.profile-status-dot.is-online {
+  background: var(--profile-online);
+}
+
+.profile-status-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* "Online" or "Offline for 5 hours" over the dot on hover, or when it's tapped (it takes focus) */
+.profile-status-dot::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s;
+}
+
+.profile-status-dot:hover::after,
+.profile-status-dot:focus::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+.profile-actions {
+  min-width: 0;
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
+}
+
+.profile-actions form {
+  margin: 0;
+}
+
+.profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile-btn:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.profile-btn.is-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.profile-btn.is-primary:hover {
+  background: color-mix(in srgb, var(--accent) 85%, #000);
+}
+
+/* The chat icon is black - white on the orange button */
+.profile-btn img {
+  width: 18px;
+  height: 18px;
+  filter: invert(1);
+}
+
+.profile-btn:focus-visible,
+.profile-settings:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Own profile only: the settings cog */
+.profile-settings {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--background);
+}
+
+.profile-settings:hover {
+  background: color-mix(in srgb, var(--text) 12%, var(--background));
+}
+
+/* The icon is black - invert it for the dark background */
+.profile-settings img {
+  width: 22px;
+  height: 22px;
+  opacity: 0.85;
+  filter: invert(1);
+}
+
+.profile-settings:hover img {
+  opacity: 1;
+}
+
+.profile-name {
+  margin: 0 0 4px;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+/* Status: the emoji and up to two lines of text, in a bubble next to the picture with a tail pointing at it. It grows
+   up to its text's width and goes under the picture when there isn't 140px for it. */
+.profile-status {
+  position: relative;
+  flex: 1 1 140px;
+  max-width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px 4px;
+  padding: 8px 14px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  background: var(--background);
+}
+
+.profile-status::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Your own status is a link that opens the popup to change it */
+a.profile-status {
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+a.profile-status:hover {
+  background: color-mix(in srgb, var(--text) 10%, var(--background));
+}
+
+a.profile-status:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* No status yet: the same bubble, greyed out, only on your own profile */
+.profile-status.is-placeholder .profile-status-text {
+  font-style: italic;
+  opacity: 0.55;
+}
+
+.profile-status-emoji {
+  flex: none;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.profile-status-text {
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.35;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+  border-radius: 999px;
+  background: var(--background);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.profile-badge.is-admin {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Their Discord username, with Discord's logo in its blurple (the badge's text stays the normal color) */
+.profile-badge.is-discord .discord-logo {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: #5865f2;
+}
+
+/* The shield icon is black */
+.profile-badge img {
+  width: 15px;
+  height: 15px;
+  filter: invert(1);
+}
+
+.profile-section {
+  margin-top: 26px;
+}
+
+.profile-section h2 {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.profile-bio {
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.profile-bio.is-empty {
+  font-style: italic;
+  opacity: 0.6;
+}
+
+.profile-joined {
+  margin: 24px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+.profile-btn.is-danger {
+  border-color: var(--profile-danger);
+  color: var(--profile-danger);
+}
+
+.profile-btn.is-danger:hover {
+  background: color-mix(in srgb, var(--profile-danger) 14%, transparent);
+}
+
+/* ---------- The status popup (own profile only) ---------- */
+
+.profile-dialog {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  box-sizing: border-box;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--secondary);
+  color: var(--text);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+}
+
+.profile-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.profile-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 20px;
+}
+
+.profile-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.profile-dialog-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.profile-dialog-close {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.profile-dialog-close:hover {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.profile-dialog-close:focus-visible,
+.profile-status-picks button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The emoji in a little box next to the text, like in settings */
+.profile-status-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.profile-dialog input[type="text"],
+.profile-dialog select,
+.profile-dialog textarea {
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--text);
+  font: inherit;
+}
+
+.profile-dialog input[type="text"]:focus,
+.profile-dialog select:focus,
+.profile-dialog textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.profile-dialog input.profile-status-emoji-input {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.profile-dialog textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  resize: none;
+}
+
+.profile-status-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.profile-status-picks button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--text);
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+
+.profile-status-picks button:hover {
+  background: color-mix(in srgb, var(--accent) 20%, var(--background));
+}
+
+.profile-status-clear {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.profile-status-clear select {
+  min-width: 0;
+}
+
+.profile-dialog-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.profile-dialog-error {
+  margin: 0;
+  color: var(--profile-danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.profile-dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* Clear status on the left, away from Save */
+.profile-dialog-footer .is-danger {
+  margin-right: auto;
+}
+
+/* ---------- The picture viewer: the profile picture or banner, as big as fits the screen ---------- */
+
+.profile-viewer {
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+  cursor: zoom-out;
+}
+
+.profile-viewer::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* An <img>, or a <canvas> for a JPEG XL banner the browser can't show itself */
+.profile-viewer-picture img,
+.profile-viewer-picture canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 32px);
+  border-radius: var(--radius);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* Small profile pictures are blown up a bit, so they aren't tiny in the middle of the screen */
+.profile-viewer-picture img {
+  min-width: min(320px, calc(100vw - 32px));
+  object-fit: contain;
+}
+
+.profile-viewer-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.profile-viewer-close:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.profile-viewer-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.profile-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .profile {
+    --profile-avatar: 104px;
+    --profile-pad: 18px;
+    margin: 16px auto;
+  }
+
+  .profile-name {
+    font-size: 1.6rem;
+  }
+
+  .profile-btn {
+    padding: 8px 13px;
+  }
+}

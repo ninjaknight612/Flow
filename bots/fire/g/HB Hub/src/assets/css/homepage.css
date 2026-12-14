@@ -1,0 +1,1784 @@
+/* Frontpage (index.php), and the legal pages on top of legal.css. It has its own top bar (homeNav.php) instead of the
+   app's nav panel, so header.php leaves navPanel.css out ($headerHomeNav). The hero and the last call are always
+   dark, like the app's bars. */
+.home-body {
+  --home-max: 1120px;
+  --home-gutter: 20px;
+  --home-dark: #0e1116;
+  --home-dark-raised: #1b2029;
+  --home-dark-text: #eceef2;
+  --home-red: #e5484d;
+  --nav-top-h: 64px; /* the top bar's height, so toasts (mainStyle.css) show up below it */
+  margin: 0;
+  padding: 0;
+}
+
+/* The fanned out cards and floating bits may stick out past the edge, but never make the page scroll sideways */
+.home-body > main {
+  overflow-x: clip;
+}
+
+html.home {
+  scroll-padding-top: 80px; /* anchors land below the sticky top bar */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.home {
+    scroll-behavior: smooth;
+  }
+}
+
+/* The chess pieces in the Games section: only the 12 chess letters of Noto Sans Symbols 2 (SIL Open Font License),
+   the same file as chess.css. "swap" rather than chess.css' "block": the board is far down the page, so nothing should
+   wait for the file - the device's own chess letters show until it's in, which is long before anyone scrolls there. */
+@font-face {
+  font-family: "Noto Sans Symbols 2";
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-symbols-2-chess.woff2") format("woff2");
+}
+
+.home-body h1,
+.home-body h2,
+.home-body h3 {
+  text-wrap: balance;
+}
+
+.home-body p {
+  text-wrap: pretty;
+}
+
+/* ---------- Top bar ---------- */
+.home-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 64px;
+  padding: 0 max(var(--home-gutter), calc((100% - var(--home-max)) / 2));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: color-mix(in srgb, var(--nav-bg) 82%, transparent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--nav-text);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--nav-text);
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.home-brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  transform: rotate(-6deg);
+  transition: transform 0.2s ease;
+}
+
+.home-brand:hover .home-brand-mark {
+  transform: rotate(0deg) scale(1.05);
+}
+
+.home-nav-links {
+  display: flex;
+  gap: 4px;
+  margin-left: 16px;
+}
+
+.home-nav-links a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--nav-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  opacity: 0.8;
+}
+
+.home-nav-links a:hover {
+  background: var(--nav-hover);
+  opacity: 1;
+}
+
+.home-nav-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-body a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Buttons ---------- */
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
+}
+
+.home-btn:hover {
+  transform: translateY(-1px);
+}
+
+.home-btn:active {
+  transform: translateY(0);
+}
+
+.home-btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.home-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.home-btn-ghost {
+  color: var(--nav-text);
+}
+
+.home-btn-ghost:hover {
+  background: var(--nav-hover);
+}
+
+.home-btn-glass {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--home-dark-text);
+}
+
+.home-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.home-btn-lg {
+  padding: 14px 26px;
+  font-size: 1rem;
+}
+
+/* ---------- Hero ---------- */
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 72px max(var(--home-gutter), calc((100% - var(--home-max)) / 2)) 0;
+  background:
+    radial-gradient(60% 70% at 85% 10%, rgba(240, 112, 31, 0.2), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgba(170, 182, 200, 0.1), transparent 70%),
+    var(--home-dark);
+  color: var(--home-dark-text);
+}
+
+/* Dotted paper, fading out towards the bottom */
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 90%);
+  pointer-events: none;
+}
+
+.home-hero-glow {
+  position: absolute;
+  top: 18%;
+  right: 8%;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  /* Soft all the way out by itself - a blur() filter on it cost a lot of rendering time on phones, for the same look */
+  background: radial-gradient(circle closest-side, rgba(240, 112, 31, 0.32), rgba(240, 112, 31, 0.14) 45%, rgba(240, 112, 31, 0.04) 75%, transparent);
+  pointer-events: none;
+  animation: home-drift 14s ease-in-out infinite alternate;
+}
+
+.home-hero-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 48px;
+}
+
+/* The frontpage's own hero: no orange glow (that's credits.php's), only the dotted paper, so the group chat is the one
+   thing up here that catches the eye */
+.home-front-hero {
+  padding-bottom: 96px; /* the shared hero has none, as its bottom is usually a row of numbers */
+  background: var(--home-dark);
+}
+
+.home-hero h1 {
+  margin: 0 0 22px;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 850;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.home-hero-accent {
+  background: linear-gradient(90deg, #f0701f, #ffc37a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-lead {
+  max-width: 34em;
+  margin: 0 0 32px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  opacity: 0.78;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-welcome {
+  width: 100%;
+  margin: 0 0 4px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* The made-up group chat with a chip, a card and a die floating around it */
+.home-stage {
+  position: relative;
+  min-height: 460px;
+  display: grid;
+  place-items: center;
+}
+
+.home-chat {
+  position: relative;
+  z-index: 2;
+  width: min(360px, 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 22px;
+  background: var(--home-dark-raised);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(255, 255, 255, 0.02);
+  transform: rotate(-2deg);
+}
+
+.home-chat-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.home-chat-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+}
+
+.home-chat-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.home-chat-sub {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  opacity: 0.55;
+}
+
+.home-chat-thread {
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+}
+
+.home-msg {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  animation: home-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+.home-msg:nth-child(1) { animation-delay: 0.3s; }
+.home-msg:nth-child(2) { animation-delay: 0.9s; }
+.home-msg:nth-child(3) { animation-delay: 1.5s; }
+.home-msg:nth-child(4) { animation-delay: 2.1s; }
+.home-msg:nth-child(5) { animation-delay: 2.6s; }
+
+.home-msg p {
+  max-width: 78%;
+  margin: 0;
+  padding: 9px 13px;
+  border-radius: 16px 16px 16px 4px;
+  background: #262d39;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.home-msg b {
+  display: block;
+  margin-bottom: 2px;
+  color: #ffb27a;
+  font-size: 0.72rem;
+}
+
+.home-msg-me {
+  justify-content: flex-end;
+}
+
+.home-msg-me p {
+  border-radius: 16px 16px 4px 16px;
+  background: var(--accent);
+  color: #fff;
+}
+
+.home-msg-notice {
+  justify-content: center;
+}
+
+.home-msg-notice p {
+  max-width: none;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.75rem;
+  opacity: 0.7;
+}
+
+.home-msg-avatar,
+.home-inbox-avatar {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #5b6577;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.home-msg-avatar-a { background: #3e7bfa; }
+.home-msg-avatar-b { background: #30a46c; }
+.home-msg-avatar-c { background: #8e5bd1; }
+
+/* Someone typing: three bouncing dots */
+.home-msg-typing p {
+  display: flex;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.home-msg-typing i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+  animation: home-typing 1.2s ease-in-out infinite;
+}
+
+.home-msg-typing i:nth-child(2) { animation-delay: 0.15s; }
+.home-msg-typing i:nth-child(3) { animation-delay: 0.3s; }
+
+.home-float {
+  position: absolute;
+  z-index: 3;
+  animation: home-bob 6s ease-in-out infinite;
+}
+
+.home-float-chip {
+  top: 4%;
+  right: 4%;
+  width: 92px;
+  height: 92px;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45));
+  animation: home-bob 6s ease-in-out infinite, home-spin 24s linear infinite;
+}
+
+.home-float-card {
+  bottom: 6%;
+  left: 0;
+  --home-tilt: -14deg;
+  animation-delay: -2s;
+}
+
+.home-float-die {
+  bottom: 14%;
+  right: 2%;
+  --home-tilt: 12deg;
+  width: 62px;
+  height: 62px;
+  padding: 11px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  border-radius: 14px;
+  background: #fbfaf6;
+  box-shadow: inset 0 -4px 0 #d9d4c7, 0 14px 24px rgba(0, 0, 0, 0.4);
+  animation-delay: -4s;
+}
+
+.home-float-die i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #1a1d23;
+}
+
+/* Playing cards, in the hero and the casino */
+.home-float-card,
+.home-card {
+  position: absolute;
+  width: 88px;
+  height: 124px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #fbfaf6;
+  color: #c8102e;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.4);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.home-card-corner {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  width: 1em;
+}
+
+.home-card-pip {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+}
+
+.home-card-black {
+  color: #1a1d23;
+}
+
+/* Live numbers along the bottom of the hero */
+.home-stats {
+  position: relative;
+  margin: 56px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.home-stats div {
+  padding: 26px 0 30px;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+
+.home-stats div + div {
+  padding-left: 24px;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.home-stats dt {
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+.home-stats dd {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-stats div:last-child dd {
+  color: var(--accent);
+}
+
+/* ---------- Feature sections ---------- */
+.home-feature {
+  max-width: var(--home-max);
+  margin: 0 auto;
+  padding: 112px var(--home-gutter) 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 64px;
+}
+
+.home-feature-flip .home-feature-text {
+  order: 2;
+}
+
+.home-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.home-kicker img {
+  width: 18px;
+  height: 18px;
+}
+
+/* On the frontpage the section names (the same words as the top bar's links) are plain orange words with their icon,
+   not pills in capitals; the legal pages and docs keep the pill */
+.home-feature .home-kicker {
+  padding: 0;
+  background: none;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home-soon {
+  margin-left: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+}
+
+.home-feature h2,
+.home-safety h2,
+.home-cta h2 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.home-feature-text > p {
+  margin: 0 0 22px;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  opacity: 0.8;
+}
+
+.home-ticks {
+  margin: 0 0 28px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.home-ticks li {
+  position: relative;
+  padding-left: 32px;
+  font-weight: 600;
+}
+
+/* Check mark in an orange circle */
+.home-ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.home-ticks li::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--accent);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+/* "Gå til chatten" and the others: an underlined link that thickens on hover */
+.home-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-thickness 0.15s ease;
+}
+
+.home-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.home-feature-art {
+  position: relative;
+}
+
+/* Chat: an inbox */
+.home-inbox {
+  margin: 0;
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+  border-radius: 22px;
+  background: var(--secondary);
+  list-style: none;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.12);
+  transform: rotate(1.5deg);
+}
+
+.home-inbox li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+.home-inbox li:first-child {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.home-inbox-avatar {
+  width: 44px;
+  height: 44px;
+  font-size: 0.9rem;
+}
+
+.home-inbox-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.85;
+}
+
+.home-inbox-text b {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 1rem;
+  opacity: 1;
+}
+
+.home-inbox-count {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--home-red);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.home-inbox-request {
+  margin-top: 6px;
+  border: 2px dashed color-mix(in srgb, var(--text) 18%, transparent);
+}
+
+.home-inbox-request .home-inbox-avatar {
+  background: color-mix(in srgb, var(--text) 25%, transparent);
+}
+
+.home-inbox-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.home-inbox-actions span {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.home-inbox-actions span:first-child {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Casino: a half-moon blackjack table, with a roulette wheel in front of one corner and a piece of a Baccarat
+   table in front of the other */
+.home-casino-art {
+  height: 460px;
+}
+
+.home-felt {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 90%;
+  height: 370px;
+  padding: 20px 24px 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 12px solid #5a3a22;
+  /* Straight along the dealer's side, round along the players' */
+  border-radius: 30px 30px 50% 50% / 30px 30px 42% 42%;
+  background: radial-gradient(90% 80% at 50% 35%, #237a51, #124330 85%);
+  box-shadow: 0 0 0 2px #3d2716, inset 0 0 0 2px #3d2716, inset 0 10px 24px rgba(0, 0, 0, 0.3),
+    0 24px 50px rgba(0, 0, 0, 0.22);
+  color: #f4e7c5;
+}
+
+.home-hand {
+  position: relative;
+  width: 160px;
+  height: 130px;
+  flex: none;
+}
+
+.home-hand .home-card:first-child {
+  left: 14px;
+  transform: rotate(-9deg);
+}
+
+.home-hand .home-card:nth-child(2) {
+  right: 14px;
+  transform: rotate(8deg) translateY(-4px);
+}
+
+/* The dealer's two cards are smaller and lie straighter: one face down, one face up */
+.home-hand-dealer {
+  width: 118px;
+  height: 88px;
+}
+
+.home-hand-dealer .home-card {
+  width: 62px;
+  height: 88px;
+  padding: 6px;
+  border-radius: 8px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+
+.home-hand-dealer .home-card-corner {
+  font-size: 0.8rem;
+}
+
+.home-hand-dealer .home-card-pip {
+  font-size: 1.8rem;
+}
+
+.home-hand-dealer .home-card:first-child {
+  left: 0;
+  transform: rotate(-3deg);
+}
+
+.home-hand-dealer .home-card:nth-child(2) {
+  right: 0;
+  transform: rotate(3deg);
+}
+
+.home-card-back {
+  background: repeating-linear-gradient(45deg, #c8102e 0 4px, #a50d26 4px 8px);
+}
+
+.home-hand-dealer .home-card-back {
+  box-shadow: inset 0 0 0 4px #fbfaf6, 0 8px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* The table's print, curved along the players' side like on a real table */
+.home-felt-print {
+  width: 86%;
+  max-width: 280px;
+  margin-top: 8px;
+  flex: none;
+  overflow: visible;
+}
+
+.home-felt-print text {
+  fill: currentColor;
+  font-weight: 800;
+}
+
+.home-felt-print-big {
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+
+.home-felt-print-small {
+  font-size: 9.5px;
+  letter-spacing: 1.5px;
+  opacity: 0.65;
+}
+
+.home-felt-player {
+  margin-top: auto;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.home-hand-total {
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  z-index: 1;
+  translate: -50% 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* The betting spot, with a few chips on it */
+.home-bet {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border: 2px solid rgba(244, 231, 197, 0.45);
+  border-radius: 50%;
+}
+
+.home-bet img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+}
+
+.home-bet img:nth-child(2) { transform: translateY(-5px) rotate(40deg); }
+.home-bet img:nth-child(3) { transform: translateY(-10px) rotate(80deg); }
+
+/* 37 pockets, 0 at the top and then red and black clockwise in the wheel's order; the ball sits in pocket
+   number 9 of the order (0, 32, 15, 19, 4, 21, 2, 25, 17), so on 17 */
+.home-roulette {
+  --home-pocket: 9.7297deg; /* 360deg / 37 */
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #3d2716 62%, #7a5232 64%, #5a3a22 80%, #3d2716 100%);
+  box-shadow: 0 0 0 2px #2b1b0f, 0 24px 40px rgba(0, 0, 0, 0.35);
+}
+
+.home-roulette-pockets {
+  position: absolute;
+  inset: 11%;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from calc(var(--home-pocket) / -2), rgba(244, 231, 197, 0.6) 0 0.6deg, transparent 0 var(--home-pocket)),
+    conic-gradient(from calc(var(--home-pocket) / -2), #1d8a4e 0 var(--home-pocket), transparent 0),
+    repeating-conic-gradient(from calc(var(--home-pocket) / 2), #c8102e 0 var(--home-pocket), #1a1d23 0 calc(var(--home-pocket) * 2));
+}
+
+/* The cone in the middle, with the turret on top */
+.home-roulette-pockets::after {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e2bd6e 0 9%, #8a6a32 10% 13%, #7a5232 14%, #4a2f1b 100%);
+  box-shadow: 0 0 0 3px #c9a45c, 0 0 12px rgba(0, 0, 0, 0.5);
+}
+
+.home-roulette-ball {
+  position: absolute;
+  inset: 0;
+  transform: rotate(calc(var(--home-pocket) * 8));
+}
+
+.home-roulette-ball::before {
+  content: "";
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, #c9ced6);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-roulette-pockets {
+    animation: home-spin 40s linear infinite;
+  }
+}
+
+/* The piece of a Baccarat table: charcoal felt behind a padded rail, so it stands apart from the green blackjack
+   felt, with the betting spots outlined in casino.css' Player blue, Banker red and Tie green. A row of side bets
+   (Player Pair, Tie, Banker Pair) on top, the Player and the Banker side by side under them */
+.home-baccarat {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 250px;
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* the side bets take 2 columns each, the Player and Banker 3 */
+  gap: 7px;
+  border: 7px solid #2b1b0f;
+  border-radius: 20px;
+  background: radial-gradient(120% 90% at 50% 20%, #2a2f3a, #14171d 85%);
+  box-shadow: 0 0 0 2px #5a3a22, inset 0 0 0 1px rgba(244, 231, 197, 0.12), 0 24px 40px rgba(0, 0, 0, 0.3);
+  color: #f4e7c5;
+  transform: rotate(-4deg);
+}
+
+.home-baccarat-spot {
+  --home-side: #2f6fd6;
+  position: relative;
+  grid-column: span 3;
+  min-width: 0;
+  margin: 0;
+  padding: 9px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start; /* the Player's name sits at the top, level with the Banker's above its chips */
+  gap: 6px;
+  border: 2px solid var(--home-side);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--home-side) 16%, transparent);
+  color: color-mix(in srgb, var(--home-side) 55%, #fff);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.home-baccarat-spot small {
+  display: block;
+  margin-top: -3px; /* closer to its name than the flex gap */
+  color: #f4e7c5;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+/* The side bets are a row of smaller spots, with the pairs in their side's colour */
+.home-baccarat-spot.is-side {
+  grid-column: span 2;
+  padding: 5px 4px;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.home-baccarat-spot.is-side small {
+  font-size: 0.55rem;
+}
+
+.home-baccarat-spot.is-tie {
+  --home-side: #2fa36b;
+}
+
+.home-baccarat-spot.is-banker {
+  --home-side: #d23c3c;
+}
+
+/* The bet: two chips stacked on the Banker, under its name */
+.home-baccarat-chips {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.home-baccarat-chips img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45));
+}
+
+.home-baccarat-chips img:nth-child(2) {
+  transform: translateY(-5px) rotate(40deg);
+}
+
+/* Games: a chessboard in the chess page's colours (chess.css), with three Matador title deeds fanned out in front of
+   its corner in the board's colours (matador.css) */
+.home-games-art {
+  height: 460px;
+}
+
+.home-chess {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 340px;
+  max-width: 76%;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #6b4529, #4a2f1b);
+  box-shadow: 0 0 0 2px #3d2716, 0 24px 50px rgba(0, 0, 0, 0.22);
+  transform: rotate(2deg);
+}
+
+.home-chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  overflow: hidden;
+  border-radius: 4px;
+  container-type: inline-size; /* the pieces are sized after the board */
+}
+
+.home-chess-square {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--home-square);
+}
+
+.home-chess-square.is-light { --home-square: #f0d9b5; }
+.home-chess-square.is-dark { --home-square: #b58863; }
+
+/* The last move, and the king that's been mated */
+.home-chess-square.is-last {
+  background: linear-gradient(rgba(255, 214, 0, 0.42), rgba(255, 214, 0, 0.42)), var(--home-square);
+}
+
+.home-chess-square.is-check {
+  background: radial-gradient(circle, #e5484d 0%, color-mix(in srgb, #e5484d 60%, transparent) 40%, transparent 72%), var(--home-square);
+}
+
+/* A piece: the filled letter in its colour, and for White the outlined letter (data-edge) on top as its edge */
+.home-piece {
+  position: relative;
+  font-family: "Noto Sans Symbols 2", "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif;
+  font-size: calc(100cqi / 8 * 0.8);
+  line-height: 1;
+  color: #1c1c1c;
+}
+
+.home-piece.is-white {
+  color: #fff;
+}
+
+.home-piece.is-white::after {
+  content: attr(data-edge);
+  position: absolute;
+  inset: 0;
+  color: #1c1c1c;
+}
+
+/* Like the blackjack hand's total */
+.home-chess-tag {
+  position: absolute;
+  top: -14px;
+  right: 22px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.home-deeds {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 290px;
+  height: 250px;
+}
+
+.home-deed {
+  --home-deed-colour: #3d6fd6;
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  width: 156px;
+  margin-left: -78px;
+  padding: 9px;
+  box-sizing: border-box;
+  border-radius: 11px;
+  background: #fbfaf6;
+  color: #1a1d23;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.22);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.home-deed-g1 { --home-deed-colour: #3d6fd6; }
+.home-deed-g5 { --home-deed-colour: #e04848; }
+.home-deed-g8 { --home-deed-colour: #8e5bd1; }
+
+.home-deed:nth-child(1) { transform: translateX(-72px) translateY(20px) rotate(-12deg); }
+.home-deed:nth-child(2) { transform: translateY(-4px); z-index: 1; }
+.home-deed:nth-child(3) { transform: translateX(72px) translateY(20px) rotate(10deg); z-index: 2; }
+
+.home-deeds:hover .home-deed:nth-child(1) { transform: translateX(-86px) translateY(12px) rotate(-16deg); }
+.home-deeds:hover .home-deed:nth-child(2) { transform: translateY(-18px); }
+.home-deeds:hover .home-deed:nth-child(3) { transform: translateX(86px) translateY(12px) rotate(14deg); }
+
+.home-deed-band {
+  margin: 0 0 10px;
+  padding: 10px 6px;
+  border-radius: 6px;
+  background: var(--home-deed-colour);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.home-deed-band b {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.home-deed dl {
+  margin: 0 3px;
+  display: grid;
+  gap: 5px;
+  font-size: 0.74rem;
+}
+
+.home-deed dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.home-deed dt {
+  opacity: 0.65;
+}
+
+.home-deed dd {
+  margin: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-deed-price {
+  margin: 12px 3px 3px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(26, 29, 35, 0.25);
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ---------- Safety ----------
+   The heading and a line about it on the left, the six points as a plain list on the right in two columns, each one
+   an orange line icon with a short heading, split from the next by a thin line. No cards: they're facts to read,
+   not things to click. */
+.home-safety {
+  max-width: var(--home-max);
+  margin: 0 auto;
+  padding: 128px var(--home-gutter) 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 64px;
+}
+
+.home-safety-intro {
+  position: sticky;
+  top: 112px; /* under the top bar, while the list scrolls past */
+}
+
+.home-safety-intro p {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  opacity: 0.8;
+}
+
+.home-safety-list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  list-style: none;
+}
+
+.home-safety-list li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.home-safety-list svg {
+  grid-row: span 2;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-safety-list h3 {
+  margin: 1px 0 6px;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.home-safety-list p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0.75;
+}
+
+.home-safety-list a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+/* ---------- About (in Danish) ----------
+   Sits right under the hero and uses the feature sections' layout (.home-feature). The picture is a polaroid of
+   the student who makes it, taped up in the middle of a box of fixed height. The photo is a real-world thing, so it
+   keeps its own light colours on the dark page. */
+.home-about a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}
+
+/* The handwriting: Caveat (SIL Open Font License), our own copy of Google Fonts' latin part, which has æ, ø and å */
+@font-face {
+  font-family: "Caveat";
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/fonts/caveat-latin.woff2") format("woff2");
+}
+
+.home-about-art {
+  --home-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  height: 400px;
+}
+
+/* The polaroid: a white frame with the photo and a handwritten caption, held on by a strip of tape */
+.home-polaroid {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  width: 250px;
+  max-width: 70%;
+  margin: 0 auto;
+  padding: 12px 12px 0;
+  box-sizing: border-box;
+  background: #fdfdfb;
+  box-shadow: 0 30px 50px -14px rgba(0, 0, 0, 0.6);
+  transform: rotate(5deg);
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.home-polaroid::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 96px;
+  height: 28px;
+  margin-left: -48px;
+  background: rgba(244, 232, 190, 0.72);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transform: rotate(-6deg);
+}
+
+.home-polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #d9d6cc; /* until the photo has loaded */
+}
+
+.home-polaroid figcaption {
+  padding: 8px 2px 14px;
+  color: #2a2d33;
+  font-family: var(--home-hand);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* Hovering the picture straightens the photo just a touch (kept small, so it doesn't jump about) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-about-art:hover .home-polaroid {
+    transform: rotate(4deg) translateY(-2px);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-about-art {
+    height: 340px;
+  }
+
+  .home-polaroid {
+    top: 30px;
+    width: 220px;
+    padding: 8px 8px 0;
+  }
+
+  .home-polaroid figcaption {
+    padding: 6px 2px 10px;
+    font-size: 1.05rem;
+  }
+}
+
+/* ---------- Last call ---------- */
+/* No box or glow around it: a thin line across the page sets it off from the safety list, and the heading and the
+   buttons do the rest */
+.home-cta {
+  max-width: var(--home-max);
+  margin: 128px auto 96px;
+  padding: 96px var(--home-gutter) 48px;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--home-dark-text);
+  text-align: center;
+}
+
+.home-cta p {
+  margin: 0 0 28px;
+  font-size: 1.1rem;
+  opacity: 0.75;
+}
+
+.home-cta .home-hero-actions {
+  justify-content: center;
+}
+
+/* The black PNG icons turn white for the dark background */
+.home-kicker img {
+  filter: invert(1);
+}
+
+/* ---------- Motion ---------- */
+@keyframes home-pop {
+  from { opacity: 0; transform: translateY(10px) scale(0.92); }
+}
+
+@keyframes home-typing {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes home-bob {
+  0%, 100% { translate: 0 0; rotate: var(--home-tilt, 0deg); }
+  50% { translate: 0 -12px; rotate: calc(var(--home-tilt, 0deg) + 3deg); }
+}
+
+@keyframes home-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes home-drift {
+  to { transform: translate(-60px, 40px) scale(1.15); }
+}
+
+@keyframes home-reveal {
+  from { opacity: 0; transform: translateY(40px); }
+}
+
+@keyframes home-nav-solid {
+  to {
+    background: var(--nav-bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* The top bar turns solid as the page is scrolled. Only where the browser can tie animations to scrolling -
+   everywhere else it's see-through all the way. The sections themselves don't slide in: the hero's group chat is the
+   page's one moving moment. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-nav {
+      animation: home-nav-solid linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 160px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-glow,
+  .home-float,
+  .home-float-chip,
+  .home-msg,
+  .home-msg-typing i {
+    animation: none;
+  }
+
+  .home-float-card,
+  .home-float-die {
+    rotate: var(--home-tilt);
+  }
+}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 960px) {
+  .home-hero-inner,
+  .home-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-feature {
+    gap: 40px;
+    padding-top: 88px;
+  }
+
+  .home-feature-flip .home-feature-text {
+    order: 0;
+  }
+
+  .home-stage {
+    max-width: 460px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .home-casino-art,
+  .home-games-art,
+  .home-about-art {
+    max-width: 540px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* The heading goes above the list, and stops following it down */
+  .home-safety {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 104px;
+  }
+
+  .home-safety-intro {
+    position: static;
+    max-width: 34em;
+  }
+}
+
+@media (max-width: 760px) {
+  .home-nav-links {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-body {
+    --home-gutter: 16px;
+    --nav-top-h: 58px;
+  }
+
+  .home-nav {
+    height: 58px;
+    gap: 12px;
+  }
+
+  .home-nav .home-btn {
+    padding: 8px 14px;
+  }
+
+  .home-hero {
+    padding-top: 48px;
+  }
+
+  .home-lead {
+    font-size: 1.05rem;
+  }
+
+  .home-hero-actions .home-btn-lg {
+    flex: 1 1 100%;
+  }
+
+  .home-stage {
+    min-height: 420px;
+  }
+
+  .home-float-chip {
+    width: 68px;
+    height: 68px;
+    right: 0;
+  }
+
+  .home-float-card {
+    width: 70px;
+    height: 100px;
+  }
+
+  .home-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .home-stats div,
+  .home-stats div + div {
+    padding: 20px 0;
+    border-left: 0;
+  }
+
+  .home-stats div:nth-child(even) {
+    padding-left: 16px;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .home-stats div:nth-child(n + 3) {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .home-stats dd {
+    font-size: 1.6rem;
+  }
+
+  .home-inbox {
+    transform: none; /* tilted, its corners would be cut off at the edge of the screen */
+  }
+
+  .home-casino-art {
+    height: 430px;
+  }
+
+  .home-felt {
+    width: 100%;
+    height: 330px;
+    padding: 16px 12px 0;
+  }
+
+  .home-felt-player .home-hand {
+    width: 128px;
+    height: 106px;
+  }
+
+  .home-felt-player .home-card {
+    width: 72px;
+    height: 102px;
+    padding: 6px;
+  }
+
+  .home-felt-player .home-card-pip {
+    font-size: 2.1rem;
+  }
+
+  .home-felt-print {
+    width: 92%;
+  }
+
+  .home-felt-player {
+    margin-bottom: 14px;
+    gap: 6px;
+  }
+
+  .home-bet {
+    width: 60px;
+    height: 60px;
+  }
+
+  .home-bet img {
+    width: 40px;
+    height: 40px;
+    margin: -20px 0 0 -20px;
+  }
+
+  .home-roulette {
+    width: 120px;
+    height: 120px;
+  }
+
+  .home-baccarat {
+    width: 190px;
+    padding: 7px;
+    gap: 5px;
+    border-width: 5px;
+    border-radius: 16px;
+  }
+
+  .home-baccarat-spot {
+    padding: 6px 4px;
+    gap: 4px;
+    border-radius: 8px;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+
+  .home-baccarat-spot small {
+    margin-top: -2px;
+    font-size: 0.5rem;
+  }
+
+  .home-baccarat-spot.is-side {
+    padding: 3px 2px;
+    font-size: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .home-baccarat-spot.is-side small {
+    font-size: 0.45rem;
+  }
+
+  .home-baccarat-chips {
+    width: 26px;
+    height: 26px;
+  }
+
+  .home-games-art,
+  .home-about-art {
+    height: 400px;
+  }
+
+  .home-chess {
+    padding: 9px;
+    border-radius: 12px;
+  }
+
+  .home-deeds {
+    width: 220px;
+    height: 210px;
+  }
+
+  .home-deed {
+    top: 24px;
+    width: 126px;
+    margin-left: -63px;
+    padding: 7px;
+  }
+
+  .home-deed-band {
+    margin-bottom: 8px;
+    padding: 8px 4px;
+    font-size: 0.5rem;
+  }
+
+  .home-deed-band b {
+    font-size: 0.72rem;
+  }
+
+  .home-deed dl {
+    margin: 0 2px;
+    gap: 4px;
+    font-size: 0.6rem;
+  }
+
+  .home-deed-price {
+    margin-top: 8px;
+    padding-top: 6px;
+    font-size: 0.75rem;
+  }
+
+  /* The fan stays put, as there's no hover on a phone and no room to spread out */
+  .home-deed:nth-child(1),
+  .home-deeds:hover .home-deed:nth-child(1) { transform: translateX(-54px) translateY(16px) rotate(-12deg); }
+  .home-deed:nth-child(2),
+  .home-deeds:hover .home-deed:nth-child(2) { transform: translateY(-4px); }
+  .home-deed:nth-child(3),
+  .home-deeds:hover .home-deed:nth-child(3) { transform: translateX(54px) translateY(16px) rotate(10deg); }
+
+  .home-safety-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-cta {
+    margin-top: 96px;
+    padding-top: 72px;
+  }
+}

@@ -1,0 +1,1219 @@
+/* Legal pages: terms, privacy, code of conduct and do-not-sell. They sit under the frontpage's top bar (homeNav.php)
+   and load homepage.css first, so they share its colours and kicker. Each one is a single .legal-page article:
+   a dark hero (.legal-hero) with the title, intro and date, then .legal-layout with the contents (.legal-toc) as a
+   sticky column next to the text (.legal-body). On small screens the contents sit on top instead.
+   Credits (credits.php) is built like the frontpage, and only adds its own bits further down (.credits-*). */
+.legal-page {
+  --legal-toc-width: 220px;
+  --legal-text-width: 720px;
+  --legal-gap: 64px;
+  --legal-width: calc(var(--legal-toc-width) + var(--legal-gap) + var(--legal-text-width));
+}
+
+/* ---------- Hero ---------- */
+.legal-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 72px var(--home-gutter) 56px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(55% 90% at 90% 0%, rgba(240, 112, 31, 0.18), transparent 70%),
+    radial-gradient(45% 80% at 0% 100%, rgba(170, 182, 200, 0.08), transparent 70%),
+    var(--home-dark);
+  color: var(--home-dark-text);
+}
+
+/* Dotted paper fading out towards the bottom, like the frontpage's hero */
+.legal-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 95%);
+  pointer-events: none;
+}
+
+.legal-hero-inner {
+  position: relative;
+  max-width: var(--legal-width);
+  margin: 0 auto;
+}
+
+.legal-kicker {
+  padding-left: 14px; /* no icon in front, so even padding */
+}
+
+.legal-hero h1 {
+  max-width: 16em;
+  margin: 0 0 18px;
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 850;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.legal-intro {
+  max-width: 40em;
+  margin: 0 0 24px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.78;
+}
+
+.legal-hero a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.legal-updated {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.55;
+}
+
+/* ---------- Contents and text ---------- */
+.legal-layout {
+  max-width: var(--legal-width);
+  margin: 0 auto;
+  padding: 56px var(--home-gutter) 96px;
+  display: grid;
+  grid-template-columns: var(--legal-toc-width) minmax(0, var(--legal-text-width));
+  align-items: start;
+  gap: var(--legal-gap);
+}
+
+/* The contents follow along while reading. Numbered with a counter, since the <ol>'s own numbers can't be coloured
+   separately from the link. */
+.legal-toc {
+  position: sticky;
+  top: 88px; /* below the top bar */
+  max-height: calc(100vh - 112px);
+  overflow-y: auto;
+  font-size: 0.92rem;
+}
+
+.legal-toc-title {
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.legal-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: legal-toc;
+  border-left: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+.legal-toc li {
+  counter-increment: legal-toc;
+}
+
+.legal-toc a {
+  margin-left: -1px; /* so the hover line covers the grey one */
+  padding: 6px 0 6px 14px;
+  display: flex;
+  gap: 10px;
+  border-left: 2px solid transparent;
+  color: inherit;
+  line-height: 1.35;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.legal-toc a::before {
+  content: counter(legal-toc);
+  min-width: 1.3em;
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.legal-toc a:hover,
+.legal-toc a:focus-visible {
+  border-left-color: var(--accent);
+  opacity: 1;
+}
+
+.legal-body > section {
+  scroll-margin-top: 88px; /* so the top bar doesn't cover the heading when a contents link is followed */
+}
+
+.legal-body > section + section {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.legal-body h2 {
+  margin: 0 0 16px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.legal-body h3 {
+  margin: 28px 0 10px;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+/* Body text a bit softer than the headings, bold bits at full strength */
+.legal-body p,
+.legal-body li {
+  color: color-mix(in srgb, var(--text) 84%, var(--background));
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.legal-body strong {
+  color: var(--text);
+}
+
+.legal-body ul {
+  margin: 12px 0;
+  padding-left: 1.25em;
+}
+
+.legal-body li::marker {
+  color: var(--accent);
+}
+
+.legal-body li + li {
+  margin-top: 8px;
+}
+
+.legal-body a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.legal-body a:hover {
+  text-decoration-color: currentColor;
+}
+
+.legal-body code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  font-size: 0.88em;
+}
+
+.legal-note {
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.legal-body .legal-note {
+  color: var(--text);
+}
+
+/* A note before the first section (do-not-sell's Global Privacy Control one) */
+.legal-body > .legal-note {
+  margin: 0 0 40px;
+}
+
+/* Cookies and local storage keys: the name, what it's for and how long it's kept */
+.legal-cookies {
+  margin: 16px 0 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.legal-cookies div {
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  background: var(--secondary);
+}
+
+.legal-cookies dt code {
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.92rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.legal-cookies dd {
+  margin: 6px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.legal-cookies .legal-cookie-kept {
+  font-size: 0.85rem;
+  opacity: 0.65;
+}
+
+/* The other legal pages, as pills under the last section */
+.legal-links {
+  margin: 64px 0 0;
+  padding-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.legal-body .legal-links a {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--text);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.legal-body .legal-links a:hover {
+  background: color-mix(in srgb, var(--accent) 16%, var(--secondary));
+  color: var(--accent);
+}
+
+.legal-body .legal-links .legal-links-home {
+  margin-left: auto;
+  background: var(--accent);
+  color: #fff;
+}
+
+.legal-body .legal-links .legal-links-home:hover {
+  background: color-mix(in srgb, var(--accent) 85%, #fff);
+  color: #fff;
+}
+
+/* ---------- Legal pages: smaller screens ---------- */
+@media (max-width: 960px) {
+  .legal-layout {
+    padding-top: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  /* The contents become a box above the text */
+  .legal-toc {
+    position: static;
+    max-height: none;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    background: var(--secondary);
+  }
+}
+
+@media (max-width: 600px) {
+  .legal-hero {
+    padding-top: 48px;
+    padding-bottom: 40px;
+  }
+
+  .legal-body h2 {
+    font-size: 1.35rem;
+  }
+
+  .legal-body > section + section {
+    margin-top: 36px;
+    padding-top: 32px;
+  }
+
+  .legal-body .legal-links .legal-links-home {
+    margin-left: 0;
+  }
+}
+
+/* ---------- Credits: hero ---------- */
+.credits-hero {
+  padding-top: 64px;
+}
+
+/* The credited icons as stickers on little white tiles, each bobbing at its own tilt (home-bob in homepage.css) */
+.credits-stickers {
+  justify-self: center;
+  margin: 0;
+  padding: 24px 0;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: 18px;
+  list-style: none;
+}
+
+.credits-stickers li {
+  --home-tilt: -6deg;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: #fbfaf6;
+  box-shadow: inset 0 -4px 0 #d9d4c7, 0 14px 24px rgba(0, 0, 0, 0.4);
+  rotate: var(--home-tilt);
+  animation: home-bob 6s ease-in-out infinite;
+}
+
+.credits-stickers li:nth-child(2) { --home-tilt: 5deg; animation-delay: -1s; }
+.credits-stickers li:nth-child(3) { --home-tilt: -3deg; animation-delay: -2.5s; }
+.credits-stickers li:nth-child(4) { --home-tilt: 8deg; animation-delay: -4s; }
+.credits-stickers li:nth-child(5) { --home-tilt: 4deg; animation-delay: -0.5s; }
+.credits-stickers li:nth-child(6) { --home-tilt: -8deg; animation-delay: -3s; }
+.credits-stickers li:nth-child(7) { --home-tilt: 6deg; animation-delay: -5s; }
+.credits-stickers li:nth-child(8) { --home-tilt: -4deg; animation-delay: -1.5s; }
+
+/* Every other column sits a bit lower, so it doesn't look like a spreadsheet (not translate: home-bob animates that) */
+.credits-stickers li:nth-child(even) {
+  position: relative;
+  top: 14px;
+}
+
+.credits-stickers img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+/* ---------- Credits: sections ---------- */
+.credits-section {
+  max-width: var(--home-max);
+  margin: 0 auto;
+  padding: 112px var(--home-gutter) 0;
+}
+
+.credits-kicker {
+  padding-left: 14px; /* no icon in front, so even padding */
+}
+
+.credits-section h2 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 850;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.credits-section-lead {
+  max-width: 36em;
+  margin: 0 0 36px;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  opacity: 0.8;
+}
+
+.credits-section a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.credits-section a:hover {
+  text-decoration: underline;
+}
+
+/* One card per icon, like the frontpage's safety cards */
+.credits-grid {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+}
+
+.credits-card {
+  padding: 24px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  background: var(--secondary);
+  transition: transform 0.2s ease;
+}
+
+.credits-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Each icon is a small sticker like the ones in the hero, bobbing at its own tilt; hovering the card pops it */
+.credits-card-icon {
+  --home-tilt: -6deg;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #fbfaf6;
+  box-shadow: inset 0 -3px 0 #d9d4c7, 0 10px 18px rgba(0, 0, 0, 0.3);
+  rotate: var(--home-tilt);
+  animation: home-bob 6s ease-in-out infinite;
+}
+
+.credits-card:nth-child(2) .credits-card-icon { --home-tilt: 5deg; animation-delay: -1s; }
+.credits-card:nth-child(3) .credits-card-icon { --home-tilt: -3deg; animation-delay: -2.5s; }
+.credits-card:nth-child(4) .credits-card-icon { --home-tilt: 8deg; animation-delay: -4s; }
+.credits-card:nth-child(5) .credits-card-icon { --home-tilt: 4deg; animation-delay: -0.5s; }
+.credits-card:nth-child(6) .credits-card-icon { --home-tilt: -8deg; animation-delay: -3s; }
+.credits-card:nth-child(7) .credits-card-icon { --home-tilt: 6deg; animation-delay: -5s; }
+.credits-card:nth-child(8) .credits-card-icon { --home-tilt: -4deg; animation-delay: -1.5s; }
+
+.credits-card-icon img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  transition: scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-card:hover .credits-card-icon img {
+  scale: 1.2;
+}
+
+.credits-card h3 {
+  margin: 16px 0 6px;
+  font-size: 1.1rem;
+}
+
+.credits-card-use {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+.credits-card-by {
+  margin: auto 0 0;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.credits-section .credits-card-by a {
+  font-weight: 600;
+}
+
+/* The QR code library, with a made-up QR code next to it */
+.credits-library {
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  border-radius: 28px;
+  background: var(--secondary);
+}
+
+.credits-qr {
+  flex: none;
+  width: 150px;
+  padding: 12px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  border-radius: 14px;
+  background: #fbfaf6;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+  rotate: -3deg;
+  transition: rotate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-library:hover .credits-qr {
+  rotate: 0deg;
+}
+
+.credits-qr i {
+  aspect-ratio: 1;
+}
+
+.credits-qr .is-on {
+  border-radius: 1px;
+  background: #1a1d23;
+}
+
+.credits-library-text h3 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+}
+
+.credits-library-text p {
+  margin: 0 0 14px;
+  line-height: 1.55;
+  opacity: 0.8;
+}
+
+.credits-library-text .credits-license {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 1;
+}
+
+/* The JPEG XL library, with a made-up picture file next to it: the letters on a card, tilted like the QR code */
+.credits-library + .credits-library {
+  margin-top: 16px;
+}
+
+.credits-jxl {
+  flex: none;
+  width: 150px;
+  aspect-ratio: 1;
+  padding: 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 14px;
+  background: #fbfaf6;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+  color: #1a1d23;
+  rotate: 3deg;
+  transition: rotate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-library:hover .credits-jxl {
+  rotate: 0deg;
+}
+
+.credits-jxl-letters {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* Half full, like a file that's been squeezed */
+.credits-jxl-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) 45%, color-mix(in srgb, #1a1d23 12%, transparent) 45%);
+}
+
+/* Mediabunny's card: the same, tilted the other way, with a video's bar played most of the way */
+.credits-webm {
+  rotate: -3deg;
+}
+
+.credits-webm .credits-jxl-bar {
+  background: linear-gradient(90deg, var(--accent) 70%, color-mix(in srgb, #1a1d23 12%, transparent) 70%);
+}
+
+.credits-fineprint {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* The two lists each get a made-up picture on a card too, tilted and straightening on hover like the code ones */
+.credits-short,
+.credits-scam {
+  flex: none;
+  width: 150px;
+  aspect-ratio: 1;
+  padding: 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 14px;
+  background: #fbfaf6;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+  color: #1a1d23;
+  transition: rotate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-short {
+  align-items: center;
+  gap: 8px;
+  rotate: -3deg;
+}
+
+.credits-library:hover .credits-short,
+.credits-library:hover .credits-scam {
+  rotate: 0deg;
+}
+
+/* The long link: three grey lines, which blur away on hover */
+.credits-short-long {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+.credits-short-long i {
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #1a1d23 18%, transparent);
+}
+
+.credits-short-long i:nth-child(2) { width: 85%; }
+.credits-short-long i:nth-child(3) { width: 60%; }
+
+.credits-library:hover .credits-short-long {
+  filter: blur(3px);
+  opacity: 0.5;
+}
+
+.credits-short-arrow {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.credits-short-link {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* The crypto scam list, with a made-up scam address stamped "Blocked" - tilted the other way, like the JPEG XL card */
+.credits-scam {
+  position: relative;
+  align-items: center;
+  rotate: 3deg;
+}
+
+.credits-scam-url {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: line-through;
+  text-decoration-color: var(--home-red);
+  text-decoration-thickness: 2px;
+  opacity: 0.6;
+}
+
+.credits-scam-stamp {
+  position: absolute;
+  bottom: 22px;
+  padding: 4px 10px;
+  border: 3px solid var(--home-red);
+  border-radius: 8px;
+  color: var(--home-red);
+  font-size: 1rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: -12deg;
+}
+
+.credits-library:hover .credits-scam-stamp {
+  animation: credits-stamp 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+@keyframes credits-stamp {
+  from { scale: 1.6; opacity: 0; }
+}
+
+/* The dictionaries (Wordle's words): a guess of five tiles on a card, which all go green on hover, like a solved word */
+.credits-words {
+  flex: none;
+  width: 150px;
+  aspect-ratio: 1;
+  padding: 14px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #fbfaf6;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+  color: #1a1d23;
+  rotate: -3deg;
+  transition: rotate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-words.is-danish {
+  rotate: 3deg;
+}
+
+.credits-library:hover .credits-words {
+  rotate: 0deg;
+}
+
+.credits-words-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.credits-words-row i {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+  background: #3a414d;
+  color: #fff;
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 800;
+  text-transform: uppercase;
+  transition: background 0.3s ease;
+}
+
+.credits-words-row .is-present {
+  background: #c9a227;
+}
+
+.credits-words-row .is-correct,
+.credits-library:hover .credits-words-row i {
+  background: #2fa36b;
+}
+
+.credits-library:hover .credits-words-row i:nth-child(2) { transition-delay: 0.08s; }
+.credits-library:hover .credits-words-row i:nth-child(3) { transition-delay: 0.16s; }
+.credits-library:hover .credits-words-row i:nth-child(4) { transition-delay: 0.24s; }
+.credits-library:hover .credits-words-row i:nth-child(5) { transition-delay: 0.32s; }
+
+/* The fonts: a type specimen on a card. Raleway's goes smoothly from thin to heavy on hover, so it uses the variable
+   font (every weight in one file) under its own name - the rest of the site uses one static file per weight
+   (mainStyle.css), which would only step from weight to weight. The chess one's knight stands up straight. The chess
+   letters are Noto Sans Symbols 2, whose @font-face is in homepage.css. */
+@font-face {
+  font-family: "Raleway Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/raleway-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.credits-font {
+  flex: none;
+  width: 150px;
+  aspect-ratio: 1;
+  padding: 18px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 14px;
+  background: #fbfaf6;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+  color: #1a1d23;
+  rotate: -3deg;
+  transition: rotate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-library:hover .credits-font {
+  rotate: 0deg;
+}
+
+.credits-font-letters {
+  font-family: "Raleway Variable", "Raleway", sans-serif;
+  font-size: 3.4rem;
+  font-weight: 200;
+  line-height: 1;
+  transition: font-weight 0.4s ease;
+}
+
+.credits-library:hover .credits-font-letters {
+  font-weight: 900;
+}
+
+.credits-font-weights {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.55;
+}
+
+.credits-font.is-chess {
+  rotate: 3deg;
+}
+
+.credits-font.is-chess span {
+  font-family: "Noto Sans Symbols 2", "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif;
+  font-weight: 400;
+}
+
+.credits-font.is-chess .credits-font-letters {
+  rotate: -12deg;
+  transition: rotate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-library:hover .credits-font.is-chess .credits-font-letters {
+  rotate: 0deg;
+  font-weight: 400;
+}
+
+.credits-font.is-chess .credits-font-weights {
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+}
+
+/* Caveat, the frontpage's handwriting (its @font-face is in homepage.css), in blue ink */
+.credits-font.is-hand {
+  rotate: -2deg;
+  color: #24479a;
+}
+
+.credits-font.is-hand span {
+  font-family: "Caveat", cursive;
+  font-weight: 600;
+}
+
+.credits-library:hover .credits-font.is-hand .credits-font-letters {
+  font-weight: 600;
+}
+
+.credits-font.is-hand .credits-font-weights {
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+/* Minesweeper's two fonts, from the game's own folder (assets/minesweeper/css/, like in its main.css): Press Start's
+   pixel letters, which go chunky on hover, and Digital Dismay's red clock digits on black, which light up on hover */
+@font-face {
+  font-family: "Press Start";
+  src: url("/assets/minesweeper/css/prstart.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Digital Dismay";
+  src: url("/assets/minesweeper/css/digital-dismay.otf") format("opentype");
+  font-display: swap;
+}
+
+.credits-font.is-pixel {
+  rotate: 3deg;
+}
+
+.credits-font.is-pixel .credits-font-letters {
+  font-family: "Press Start", monospace;
+  font-size: 2.2rem;
+  font-weight: 400;
+  transition: scale 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-library:hover .credits-font.is-pixel .credits-font-letters {
+  scale: 1.2;
+  font-weight: 400;
+}
+
+.credits-font.is-pixel .credits-font-weights {
+  font-family: "Press Start", monospace;
+  font-size: 0.55rem;
+  font-weight: 400;
+  color: #0000fa; /* Minesweeper's 1 */
+  opacity: 1;
+}
+
+.credits-font.is-clock {
+  background: #111;
+  color: #e0372b;
+}
+
+.credits-font.is-clock span {
+  font-family: "Digital Dismay", monospace;
+  font-weight: 400;
+}
+
+.credits-font.is-clock .credits-font-letters {
+  font-size: 3.6rem;
+  opacity: 0.55;
+  transition: opacity 0.3s ease, text-shadow 0.3s ease;
+}
+
+.credits-library:hover .credits-font.is-clock .credits-font-letters {
+  font-weight: 400;
+  opacity: 1;
+  text-shadow: 0 0 12px rgba(224, 55, 43, 0.7);
+}
+
+.credits-font.is-clock .credits-font-weights {
+  font-size: 1rem;
+  opacity: 0.55;
+}
+
+/* Minesweeper's code: a corner of a board on a grey card, Windows 95 bevels and all. The flag in the middle stays put on
+   hover, and the eight squares around it open, each a blue 1 */
+.credits-mines {
+  flex: none;
+  width: 150px;
+  aspect-ratio: 1;
+  padding: 18px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-radius: 14px;
+  background: #c0c0c0;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+  rotate: 3deg;
+  transition: rotate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-library:hover .credits-mines {
+  rotate: 0deg;
+}
+
+.credits-mines i {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 4px solid;
+  border-color: #fff #7b7b7b #7b7b7b #fff;
+  background: #c0c0c0;
+  color: transparent;
+  font-family: "Press Start", monospace;
+  font-size: 0.9rem;
+  font-style: normal;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.credits-mines .is-open,
+.credits-library:hover .credits-mines i:not(.is-flag) {
+  border-color: #a0a0a0;
+  border-width: 1px;
+  color: #0000fa;
+}
+
+.credits-mines .is-flag img {
+  width: 40%;
+  height: auto;
+  image-rendering: pixelated; /* it's only 10x14 */
+}
+
+/* larprad's tetris, which Blockfall is built on: a 4x4 corner of the well with a piece above a gap, that drops into it
+   on hover (and the line it fills flashes). Blockfall's own colours, as COLOUR in blockfall.js */
+.credits-blocks {
+  flex: none;
+  width: 150px;
+  aspect-ratio: 1;
+  padding: 18px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  border-radius: 14px;
+  background: #1b1838;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+  rotate: -3deg;
+  transition: rotate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-library:hover .credits-blocks {
+  rotate: 0deg;
+}
+
+.credits-blocks i {
+  border-radius: 4px;
+}
+
+.credits-blocks .is-coral { background: #ff6b6b; }
+.credits-blocks .is-sky { background: #4ea8de; }
+.credits-blocks .is-sun { background: #ffd166; }
+.credits-blocks .is-mint { background: #06d6a0; }
+
+.credits-blocks .is-falling {
+  transition: translate 0.35s cubic-bezier(0.5, 0, 0.8, 0.4);
+}
+
+.credits-library:hover .credits-blocks .is-falling {
+  translate: 0 calc(200% + 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credits-blocks,
+  .credits-blocks .is-falling {
+    transition: none;
+  }
+}
+
+/* Slope: the game's own loading logo on its dark loading screen, tilted like the others */
+.credits-slope {
+  flex: none;
+  width: 150px;
+  aspect-ratio: 1;
+  padding: 28px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #231f20;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+  rotate: 3deg;
+  transition: rotate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-library:hover .credits-slope {
+  rotate: 0deg;
+}
+
+.credits-slope img {
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credits-slope {
+    transition: none;
+  }
+}
+
+/* three-doom: a made-up corridor with a doorway glowing at its end, in the Doom tile's colours (games-skin-doom in
+   games.css), tilted like the others; the doorway glows brighter on hover. Three.js: a wireframe cube on a black card.
+   Both straighten on hover, and the drawing fills the box inside its padding, like Slope's logo */
+.credits-doom,
+.credits-three {
+  flex: none;
+  width: 150px;
+  aspect-ratio: 1;
+  padding: 28px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+  transition: rotate 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+
+.credits-doom svg,
+.credits-three svg {
+  width: 100%;
+  height: auto;
+}
+
+.credits-doom {
+  background: linear-gradient(135deg, #4a1d12, #120807);
+  rotate: -3deg;
+}
+
+.credits-doom-wall {
+  fill: #6e5643;
+}
+
+.credits-doom-gun {
+  fill: #9a9590;
+}
+
+.credits-doom-door {
+  fill: #ff5a1f;
+  transition: filter 0.3s;
+}
+
+.credits-library:hover .credits-doom {
+  rotate: 0deg;
+}
+
+.credits-library:hover .credits-doom-door {
+  filter: drop-shadow(0 0 6px #ff5a1f);
+}
+
+.credits-three {
+  background: #111;
+  rotate: 3deg;
+}
+
+.credits-three path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.credits-library:hover .credits-three {
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credits-doom,
+  .credits-three,
+  .credits-doom-door {
+    transition: none;
+  }
+}
+
+/* ---------- Credits: motion ---------- */
+/* The cards slide in as they're scrolled to, like the frontpage's sections */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .credits-card,
+    .credits-library {
+      animation: home-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credits-stickers li,
+  .credits-card-icon,
+  .credits-library:hover .credits-scam-stamp {
+    animation: none;
+  }
+}
+
+/* ---------- Credits: smaller screens ---------- */
+@media (max-width: 960px) {
+  .credits-section {
+    padding-top: 88px;
+  }
+
+  .credits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .credits-hero {
+    padding-top: 48px;
+  }
+
+  .credits-stickers {
+    gap: 12px;
+  }
+
+  .credits-stickers li {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+  }
+
+  .credits-stickers img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .credits-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .credits-library {
+    padding: 24px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
