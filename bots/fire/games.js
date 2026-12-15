@@ -20,6 +20,6 @@ const games = [
     { name: 'Celestrium Online', description: 'Celestrium Online - Unblocked Activities Portal.', tags: ['Arcade', 'Casual'], url: 'g/Celestrium/index.html', background: 'g/Celestrium/background.png' },
     { name: 'World Box', description: 'World Evolution Simulator.', tags: ['Arcade', 'Casual', 'Simulation'], url: 'g/WorldBox/index.html', background: 'g/WorldBox/background.png' },
     { name: 'Rocket League', description: 'Flying Car Rocket playing Soccer.', tags: ['Arcade', 'Casual', 'Simulation', 'Sport', 'Driving', 'Car'], url: 'g/Rocket League/index.html', background: 'g/Rocket League/background.png' },
-    { name: 'HB Hub Chat', description: 'Basic Messeging App with Activites.', tags: ['Message', 'Casual', 'Chat'], url: 'g/HB Hub/index.html', background: 'g/HB Hub/background.png' },
+    { name: 'FlowChat', description: 'An AI.', tags: ['Message', 'Casual', 'Chat', 'AI'], url: 'g/FlowChat/index.html', background: 'g/FlowChat/background.png' },
 ];
 module.exports = games;

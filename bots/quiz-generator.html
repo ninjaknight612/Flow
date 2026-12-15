@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kahoot-Style Quiz Generator</title>
+    <title>Quiz Generator</title>
 <link rel="icon" type="image/x-icon" href="../favcon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -193,6 +193,13 @@
             padding: 20px;
             margin-bottom: 20px;
             border: 1px solid rgba(255, 128, 0, 0.2);
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
         }
 
         .answer-option {
@@ -749,6 +756,18 @@ Who painted the Mona Lisa?;Leonardo da Vinci;Michelangelo;Raphael;Donatello
 
 Or leave blank for AI generation"></textarea>
                 </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: flex-start; gap: 10px;">
+                        <input type="checkbox" id="randomizeDistractors" style="width: 18px; height: 18px; padding: 0; margin-top: 3px; accent-color: #ff8000;">
+                        <span>Use answers from other questions as random incorrect choices when generating</span>
+                    </label>
+                    <label style="display: flex; align-items: flex-start; gap: 10px;">
+                        <input type="checkbox" id="shuffleAnswers" checked onchange="currentQuiz.shuffleAnswers = this.checked" style="width: 18px; height: 18px; padding: 0; margin-top: 3px; accent-color: #ff8000;">
+                        <span>Shuffle answer choices each time the quiz is played</span>
+                    </label>
+                    <small style="display: block; color: #aaa; margin-top: 8px;">You can also randomize distractors or shuffle choices for an individual question in the editor.</small>
+                </div>
                 
                 <div class="ai-suggestions" id="aiSuggestions" style="display: none;">
                     <h4><i class="fas fa-robot"></i> AI Suggestions</h4>
@@ -1039,6 +1058,7 @@ Or leave blank for AI generation"></textarea>
             description: '',
             timeLimit: 15,
             difficulty: 'medium',
+            shuffleAnswers: true,
             questions: [],
             created: new Date().toISOString(),
             stats: {
@@ -1112,6 +1132,7 @@ Or leave blank for AI generation"></textarea>
             currentQuiz.title = topic;
             currentQuiz.timeLimit = timeLimit;
             currentQuiz.difficulty = difficulty;
+            currentQuiz.shuffleAnswers = document.getElementById('shuffleAnswers').checked;
             
             let questions = [];
             
@@ -1121,14 +1142,17 @@ Or leave blank for AI generation"></textarea>
                 questions = lines.map((line, index) => {
                     const parts = line.split(';').map(p => p.trim());
                     if (parts.length >= 2) {
+                        const answerTexts = parts.slice(1).filter(Boolean);
+                        while (answerTexts.length < 4) {
+                            answerTexts.push(`Option ${String.fromCharCode(65 + answerTexts.length)}`);
+                        }
                         return {
                             question: parts[0],
-                            answers: [
-                                { text: parts[1], correct: true, color: "#FF0000" },
-                                { text: parts[2] || "Option B", correct: false, color: "#0000FF" },
-                                { text: parts[3] || "Option C", correct: false, color: "#FFA500" },
-                                { text: parts[4] || "Option D", correct: false, color: "#008000" }
-                            ]
+                            answers: answerTexts.map((text, answerIndex) => ({
+                                text,
+                                correct: answerIndex === 0,
+                                color: ["#FF0000", "#0000FF", "#FFA500", "#008000"][answerIndex % 4]
+                            }))
                         };
                     }
                     return {
@@ -1145,12 +1169,24 @@ Or leave blank for AI generation"></textarea>
                 // Generate AI-like questions based on topic
                 questions = generateQuestionsFromTopic(topic);
             }
+
+            const incompleteQuestions = [];
+            if (document.getElementById('randomizeDistractors').checked) {
+                questions.forEach((question, index) => {
+                    if (!randomizeQuestionDistractorsIn(questions, index)) {
+                        incompleteQuestions.push(index + 1);
+                    }
+                });
+            }
             
             currentQuiz.questions = questions;
             updateQuestionEditor();
             showQuizPreview();
             
             showSuccess(`Quiz "${topic}" generated with ${questions.length} questions!`);
+            if (incompleteQuestions.length > 0) {
+                showError(`Could not find enough unique answers from other questions for question${incompleteQuestions.length === 1 ? '' : 's'} ${incompleteQuestions.join(', ')}.`);
+            }
         }
 
         function generateQuestionsFromTopic(topic) {
@@ -1257,9 +1293,17 @@ Or leave blank for AI generation"></textarea>
                             </button>
                         </div>
                     `).join('')}
-                    <button class="btn-secondary" onclick="addAnswer(${qIndex})" style="margin-top: 10px;">
-                        <i class="fas fa-plus"></i> Add Answer Option
-                    </button>
+                    <div class="question-actions">
+                        <button class="btn-secondary" onclick="randomizeQuestionDistractors(${qIndex})" style="padding: 8px 12px;">
+                            <i class="fas fa-random"></i> Randomize Incorrect Answers
+                        </button>
+                        <button class="btn-secondary" onclick="shuffleQuestionAnswers(${qIndex})" style="padding: 8px 12px;">
+                            <i class="fas fa-arrows-alt"></i> Shuffle Answers
+                        </button>
+                        <button class="btn-secondary" onclick="addAnswer(${qIndex})" style="padding: 8px 12px;">
+                            <i class="fas fa-plus"></i> Add Answer Option
+                        </button>
+                    </div>
                 </div>
             `).join('');
         }
@@ -1293,6 +1337,66 @@ Or leave blank for AI generation"></textarea>
                 a.correct = index === aIndex;
             });
             updateQuestionEditor();
+        }
+
+        function shuffleArray(items) {
+            const shuffled = [...items];
+            for (let index = shuffled.length - 1; index > 0; index--) {
+                const swapIndex = Math.floor(Math.random() * (index + 1));
+                [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+            }
+            return shuffled;
+        }
+
+        function randomizeQuestionDistractorsIn(questions, qIndex) {
+            const question = questions[qIndex];
+            const correctAnswer = question.answers.find(answer => answer.correct);
+            if (!correctAnswer) {
+                return false;
+            }
+
+            const normalize = text => text.trim().toLocaleLowerCase();
+            const correctText = normalize(correctAnswer.text);
+            const seen = new Set([correctText]);
+            const distractors = questions
+                .filter((_, index) => index !== qIndex)
+                .flatMap(otherQuestion => otherQuestion.answers)
+                .map(answer => answer.text.trim())
+                .filter(text => {
+                    const normalized = normalize(text);
+                    if (!text || seen.has(normalized)) {
+                        return false;
+                    }
+                    seen.add(normalized);
+                    return true;
+                });
+            const wrongAnswers = question.answers.filter(answer => !answer.correct);
+            if (distractors.length < wrongAnswers.length) {
+                return false;
+            }
+
+            const selectedDistractors = shuffleArray(distractors).slice(0, wrongAnswers.length);
+            let selectedIndex = 0;
+            question.answers = question.answers.map(answer => answer.correct
+                ? answer
+                : { ...answer, text: selectedDistractors[selectedIndex++] });
+            return true;
+        }
+
+        function randomizeQuestionDistractors(qIndex) {
+            if (!randomizeQuestionDistractorsIn(currentQuiz.questions, qIndex)) {
+                showError('Not enough unique answers from other questions to replace every incorrect answer.');
+                return;
+            }
+            updateQuestionEditor();
+            showQuizPreview();
+        }
+
+        function shuffleQuestionAnswers(qIndex) {
+            const question = currentQuiz.questions[qIndex];
+            question.answers = shuffleArray(question.answers);
+            updateQuestionEditor();
+            showQuizPreview();
         }
 
         function changeAnswerColor(qIndex, aIndex) {
@@ -1397,6 +1501,9 @@ Or leave blank for AI generation"></textarea>
         function showQuestion() {
             const question = currentQuiz.questions[gameState.currentQuestion];
             const totalQuestions = currentQuiz.questions.length;
+            gameState.currentAnswers = currentQuiz.shuffleAnswers === false
+                ? question.answers
+                : shuffleArray(question.answers);
             
             document.getElementById('currentQuestionNum').textContent = gameState.currentQuestion + 1;
             document.getElementById('totalQuestions').textContent = totalQuestions;
@@ -1407,10 +1514,10 @@ Or leave blank for AI generation"></textarea>
             document.getElementById('progressBar').style.width = progress + '%';
             
             const answersDiv = document.getElementById('gameAnswers');
-            answersDiv.innerHTML = question.answers.map((a, index) => `
+            answersDiv.innerHTML = gameState.currentAnswers.map((a, index) => `
                 <div class="answer-tile" onclick="selectAnswer(${index})" 
                      style="background: ${a.color}; cursor: pointer;">
-                    ${a.text}
+                    ${escapeHtml(a.text)}
                 </div>
             `).join('');
             
@@ -1448,21 +1555,21 @@ Or leave blank for AI generation"></textarea>
         function selectAnswer(index) {
             clearInterval(gameState.timer);
             
-            const question = currentQuiz.questions[gameState.currentQuestion];
+            const answersForQuestion = gameState.currentAnswers;
             const answers = document.querySelectorAll('.answer-tile');
             
             answers.forEach((a, i) => {
                 a.style.cursor = 'default';
                 a.style.pointerEvents = 'none';
                 if (i === index) {
-                    a.classList.add(question.answers[i].correct ? 'correct' : 'incorrect');
+                    a.classList.add(answersForQuestion[i].correct ? 'correct' : 'incorrect');
                 }
-                if (question.answers[i].correct) {
+                if (answersForQuestion[i].correct) {
                     a.classList.add('correct');
                 }
             });
             
-            const isCorrect = question.answers[index].correct;
+            const isCorrect = answersForQuestion[index].correct;
             if (isCorrect) {
                 gameState.score += Math.max(100, Math.floor(gameState.timeLeft * 10));
                 playSound('correct');
@@ -1483,10 +1590,9 @@ Or leave blank for AI generation"></textarea>
         function timeUp() {
             const answers = document.querySelectorAll('.answer-tile');
             answers.forEach((a, i) => {
-                const question = currentQuiz.questions[gameState.currentQuestion];
                 a.style.cursor = 'default';
                 a.style.pointerEvents = 'none';
-                if (question.answers[i].correct) {
+                if (gameState.currentAnswers[i].correct) {
                     a.classList.add('correct');
                 }
             });
@@ -1781,6 +1887,8 @@ Or leave blank for AI generation"></textarea>
                     const data = JSON.parse(event.target.result);
                     if (data.quiz) {
                         currentQuiz = data.quiz;
+                        currentQuiz.shuffleAnswers = currentQuiz.shuffleAnswers !== false;
+                        document.getElementById('shuffleAnswers').checked = currentQuiz.shuffleAnswers;
                         updateQuestionEditor();
                         showQuizPreview();
                         closeModal('importModal');
@@ -1847,9 +1955,12 @@ Or leave blank for AI generation"></textarea>
             document.getElementById('hostQuestion').textContent = question.question;
             
             const answersDiv = document.getElementById('hostAnswers');
-            answersDiv.innerHTML = question.answers.map((a, index) => `
+            const answers = currentQuiz.shuffleAnswers === false
+                ? question.answers
+                : shuffleArray(question.answers);
+            answersDiv.innerHTML = answers.map((a, index) => `
                 <div class="answer-tile" style="background: ${a.color};">
-                    ${a.text} ${a.correct ? ' (Correct)' : ''}
+                    ${escapeHtml(a.text)} ${a.correct ? ' (Correct)' : ''}
                 </div>
             `).join('');
         }
