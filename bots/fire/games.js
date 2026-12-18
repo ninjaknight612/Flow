@@ -16,7 +16,7 @@ const games = [
     { name: 'Attack Hole', description: 'Swallow waves of weapons into a growing black hole before facing the boss.', tags: ['Arcade', 'Casual', 'Action', 'Fast-Paced'], url: 'g/Attack Hole/index.html', background: 'g/Attack Hole/background.png' },
     { name: 'Krillion', description: 'Think outside the box in this reverse-trivia Activitiy where the most obscure valid answer wins.', tags: ['Trivia', 'Word', 'Puzzle', 'Arcade', 'Guessing', 'Casual'], url: 'g/Krillion/index.html', background: 'g/Krillion/background.png' },
     { name: 'HTML-5 Activities', description: '352 HTML-5 Activities.', tags: ['Arcade', 'Casual'], url: 'g/HTML-5/index.html', background: 'g/HTML-5/background.png' },
-    { name: 'Radon', description: 'Unblocked Activities Website.', tags: ['Arcade', 'Casual'], url: 'g/Radon/index.htm', background: 'g/Radon/background.png' },
+    { name: 'Radon', description: 'Unblocked Activities Website.', tags: ['Arcade', 'Casual'], url: 'g/Radon/index.html', background: 'g/Radon/background.png' },
     { name: 'Celestrium Online', description: 'Celestrium Online - Unblocked Activities Portal.', tags: ['Arcade', 'Casual'], url: 'g/Celestrium/index.html', background: 'g/Celestrium/background.png' },
     { name: 'World Box', description: 'World Evolution Simulator.', tags: ['Arcade', 'Casual', 'Simulation'], url: 'g/WorldBox/index.html', background: 'g/WorldBox/background.png' },
     { name: 'Rocket League', description: 'Flying Car Rocket playing Soccer.', tags: ['Arcade', 'Casual', 'Simulation', 'Sport', 'Driving', 'Car'], url: 'g/Rocket League/index.html', background: 'g/Rocket League/background.png' },
