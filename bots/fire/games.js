@@ -21,5 +21,6 @@ const games = [
     { name: 'World Box', description: 'World Evolution Simulator.', tags: ['Arcade', 'Casual', 'Simulation'], url: 'g/WorldBox/index.html', background: 'g/WorldBox/background.png' },
     { name: 'Rocket League', description: 'Flying Car Rocket playing Soccer.', tags: ['Arcade', 'Casual', 'Simulation', 'Sport', 'Driving', 'Car'], url: 'g/Rocket League/index.html', background: 'g/Rocket League/background.png' },
     { name: 'NES Emulator', description: 'NES on a chromebook(or not chromebook.).', tags: ['NES', 'Casual', 'Classic'], url: 'g/NES/index.html', background: 'g/NES/background.png' },
+    { name: 'UniGames', description: 'A collection of 3D unity games.', tags: ['Unity', 'Casual', 'Classic'], url: 'g/UniGames/index.html', background: 'g/UniGames/background.png' },
 ];
 module.exports = games;
