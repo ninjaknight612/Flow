@@ -23,5 +23,6 @@ const games = [
     { name: 'NES Emulator', description: 'NES on a chromebook(or not chromebook.).', tags: ['NES', 'Casual', 'Classic'], url: 'g/NES/index.html', background: 'g/NES/background.png' },
     { name: 'UniActs', description: 'A collection of 3D unity activities.', tags: ['Unity', 'Casual', 'Classic'], url: 'g/UniGames/index.html', background: 'g/UniGames/background.png' },
     { name: 'SaltLine', description: 'An FPS Activity.', tags: ['Unity', 'Casual', 'Classic', 'FPS'], url: 'g/SaltLine/index.html', background: 'g/SaltLine/background.png' },
+    { name: 'Midway Open Pacific', description: 'An FPS Activity.', tags: ['Unity', 'Casual', 'Classic', 'Flight'], url: 'https://midway.threenative.com/', background: 'g/Midway/background.png' },
 ];
 module.exports = games;
