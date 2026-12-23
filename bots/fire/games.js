@@ -11,9 +11,14 @@ const games = [
     { name: 'Celestrium Online', description: 'Celestrium Online - Unblocked Activities Portal.', tags: ['Arcade', 'Casual'], url: 'g/Celestrium/index.html', background: 'g/Celestrium/background.png' },
     { name: 'World Box', description: 'World Evolution Simulator.', tags: ['Arcade', 'Casual', 'Simulation'], url: 'g/WorldBox/index.html', background: 'g/WorldBox/background.png' },
     { name: 'NES Emulator', description: 'NES on a chromebook(or not chromebook.).', tags: ['NES', 'Casual', 'Classic'], url: 'g/NES/index.html', background: 'g/NES/background.png' },
-    { name: 'SaltLine', description: 'An FPS Activity.', tags: ['Unity', 'Casual', 'Classic', 'FPS'], url: 'g/SaltLine/index.html', background: 'g/SaltLine/background.png' },
-    { name: 'Midway: Open Pacific', description: 'An Flight Simulator Activity.', tags: ['Unity', 'Casual', 'Classic', 'Flight'], url: 'https://midway.threenative.com/', background: 'g/Midway/background.png' },
+    { name: 'SaltLine', description: 'An FPS Activity.', tags: ['Casual', 'Classic', 'FPS'], url: 'g/SaltLine/index.html', background: 'g/SaltLine/background.png' },
+    { name: 'Midway: Open Pacific', description: 'An Flight Simulator Activity.', tags: ['Casual', 'Classic', 'Flight'], url: 'https://midway.threenative.com/', background: 'g/Midway/background.png' },
     { name: 'Ironvale', description: 'An Flight Simulator Activity.', tags: ['Rustic', 'Casual', 'Arcade', 'Classic'], url: 'g/Ironvale/index.html', background: 'g/Ironvale/background.png' },
     { name: 'Sublevel 07', description: 'An Arena Style FPS Activity.', tags: ['Modern', 'Arena', 'FPS'], url: 'g/Sublevel 07/index.html', background: 'g/Sublevel 07/background.png' },
+    { name: 'Pocket Soccer 3D', description: 'Small Soccer Activity.', tags: ['Sports'], url: 'g/PocketSoccer/index.html', background: 'g/PocketSoccer/background.png' },
+    { name: 'Emberdeep', description: 'A Maze Puzzle Activity.', tags: ['Maze','Puzzle'], url: 'g/Emberdeep/index.html', background: 'g/Emberdeep/background.png' },
+    { name: 'Ouro', description: 'A Snake Like Activity.', tags: ['Snake','Multiplayer'], url: 'g/Ouro/index.html', background: 'g/Ouro/background.png' },
+    { name: 'Black Tide', description: 'An FPS Activity.', tags: ['Casual', 'Classic', 'FPS'], url: 'g/Black Tide/index.html', background: 'g/Black Tide/background.png' },
+    { name: 'Undertow', description: 'An FPS Activity.', tags: ['Casual', 'Boat'], url: 'g/Undertow/index.html', background: 'g/Undertow/background.png' },
 ];
 module.exports = games;
