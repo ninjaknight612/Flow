@@ -12,6 +12,8 @@ const games = [
     { name: 'World Box', description: 'World Evolution Simulator.', tags: ['Arcade', 'Casual', 'Simulation'], url: 'g/WorldBox/index.html', background: 'g/WorldBox/background.png' },
     { name: 'NES Emulator', description: 'NES on a chromebook(or not chromebook.).', tags: ['NES', 'Casual', 'Classic'], url: 'g/NES/index.html', background: 'g/NES/background.png' },
     { name: 'SaltLine', description: 'An FPS Activity.', tags: ['Unity', 'Casual', 'Classic', 'FPS'], url: 'g/SaltLine/index.html', background: 'g/SaltLine/background.png' },
-    { name: 'Midway Open Pacific', description: 'An FPS Activity.', tags: ['Unity', 'Casual', 'Classic', 'Flight'], url: 'https://midway.threenative.com/', background: 'g/Midway/background.png' },
+    { name: 'Midway: Open Pacific', description: 'An Flight Simulator Activity.', tags: ['Unity', 'Casual', 'Classic', 'Flight'], url: 'https://midway.threenative.com/', background: 'g/Midway/background.png' },
+    { name: 'Ironvale', description: 'An Flight Simulator Activity.', tags: ['Rustic', 'Casual', 'Arcade', 'Classic'], url: 'g/Ironvale/index.html', background: 'g/Ironvale/background.png' },
+    { name: 'Sublevel 07', description: 'An Arena Style FPS Activity.', tags: ['Modern', 'Arena', 'FPS'], url: 'g/Sublevel 07/index.html', background: 'g/Sublevel 07/background.png' },
 ];
 module.exports = games;
